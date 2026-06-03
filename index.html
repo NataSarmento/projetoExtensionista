@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paraíso Food - Protótipo Funcional</title>
+    <style>
+        /* Estilização simulando um smartphone */
+        :root {
+            --primary-color: #6f42c1; /* Roxo do Paraíso Food */
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-color: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #e9ecef;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        #phone-container {
+            width: 360px;
+            height: 640px;
+            background-color: var(--bg-color);
+            border: 12px solid #333;
+            border-radius: 36px;
+            box-shadow: 0px 10px 25px rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Tela de Login/Boas-vindas */
+        .screen {
+            display: none;
+            flex-direction: column;
+            height: 100%;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        .header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            position: relative;
+        }
+
+        .back-btn {
+            position: absolute;
+            left: 15px;
+            top: 15px;
+            color: white;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        /* Tela de Boas-vindas */
+        #welcome-screen {
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #6f42c1, #495057);
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .logo-placeholder {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .welcome-btn {
+            background-color: white;
+            color: var(--primary-color);
+            border: none;
+            padding: 12px 40px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.2s;
+            width: 80%;
+        }
+
+        /* Tela de Início (Produtos) */
+        .content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+        }
+
+        .product-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-info h3 {
+            margin: 0 0 5px 0;
+            font-size: 1rem;
+        }
+
+        .product-info p {
+            margin: 0;
+            color: #6c757d;
+            font-size: 0.85rem;
+        }
+
+        .product-price {
+            color: var(--primary-color);
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .add-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85rem;
+        }
+
+        /* Footer/Navegação */
+        .footer-nav {
+            background-color: white;
+            border-top: 1px solid #dee2e6;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+        }
+
+        .nav-item {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #6c757d;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .nav-item.active {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        /* Tela de Carrinho / Formulário Requisito Social */
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            margin-bottom: 4px;
+            color: #495057;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ced4da;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        .badge {
+            background-color: red;
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 0.7rem;
+            position: absolute;
+            top: -5px;
+            right: -10px;
+        }
+
+        .cart-icon-wrapper {
+            position: relative;
+            display: inline-block;
+        }
+
+        .checkout-btn {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 12px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        /* Resumo do Pedido */
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            border-bottom: 1px dashed #dee2e6;
+            padding-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="phone-container">
+
+    <!-- 1. TELA DE BOAS-VINDAS -->
+    <div id="welcome-screen" class="screen active">
+        <div class="logo-placeholder">🍇🛒</div>
+        <h2>paraiso food</h2>
+        <p style="font-size: 0.9rem; opacity: 0.8;">Inclusão digital e delivery na comunidade</p>
+        <button class="welcome-btn" onclick="navigateTo('home-screen')">Entrar</button>
+    </div>
+
+    <!-- 2. TELA HOME (PRODUTOS) -->
+    <div id="home-screen" class="screen">
+        <div class="header">Paraíso Food</div>
+        <div class="content">
+            <h4 style="margin-top:0;">Lanches & Bebidas</h4>
+            
+            <div class="product-card">
+                <div class="product-info">
+                    <h3>Suco de Laranja (Copo)</h3>
+                    <p>Suco natural de 300ml</p>
+                    <div class="product-price">R$ 10,00</div>
+                </div>
+                <button class="add-btn" onclick="addToCart('Suco de Laranja', 10.00)">Adicionar</button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-info">
+                    <h3>Batata Frita</h3>
+                    <p>Porção individual sequinha</p>
+                    <div class="product-price">R$ 20,00</div>
+                </div>
+                <button class="add-btn" onclick="addToCart('Batata Frita', 20.00)">Adicionar</button>
+            </div>
+
+            <div class="product-card">
+                <div class="product-info">
+                    <h3>Refrigerante (Lata)</h3>
+                    <p>Lata de 350ml bem gelada</p>
+                    <div class="product-price">R$ 8,00</div>
+                </div>
+                <button class="add-btn" onclick="addToCart('Refrigerante (Lata)', 8.00)">Adicionar</button>
+            </div>
+        </div>
+        
+        <div class="footer-nav">
+            <button class="nav-item active" onclick="navigateTo('home-screen')">🏠<br>Home</button>
+            <button class="nav-item" onclick="navigateTo('cart-screen')">
+                <div class="cart-icon-wrapper">🛒<span class="badge" id="cart-badge">0</span></div><br>Carrinho
+            </button>
+        </div>
+    </div>
+
+    <!-- 3. TELA DE CARRINHO (REQUISITOS ADAPTADOS) -->
+    <div id="cart-screen" class="screen">
+        <div class="header">
+            <span class="back-btn" onclick="navigateTo('home-screen')">←</span>
+            Seu Carrinho
+        </div>
+        <div class="content">
+            <div id="cart-items-container">
+                <p style="text-align: center; color: #6c757d;">Seu carrinho está vazio.</p>
+            </div>
+            
+            <div id="order-form" style="display: none; margin-top: 20px;">
+                <hr style="border: 0; border-top: 1px solid #dee2e6; margin-bottom: 15px;">
+                
+                <!-- Cadastro simplificado exigido na metodologia -->
+                <div class="form-group">
+                    <label>Seu Nome *</label>
+                    <input type="text" id="client-name" class="form-control" placeholder="Ex: João Silva">
+                </div>
+                <div class="form-group">
+                    <label>Telefone/WhatsApp *</label>
+                    <input type="tel" id="client-phone" class="form-control" placeholder="Ex: 21 99999-9999">
+                </div>
+                
+                <!-- Ponto de referência substituindo o CEP tradicional -->
+                <div class="form-group">
+                    <label>Ponto de Referência (Sem CEP) *</label>
+                    <input type="text" id="client-ref" class="form-control" placeholder="Ex: Próximo ao Mercado do Zé, Rua do Campo">
+                </div>
+                
+                <div class="form-group">
+                    <label>Forma de Pagamento na Entrega</label>
+                    <select id="payment-method" class="form-control">
+                        <option value="Dinheiro">Dinheiro</option>
+                        <option value="Pix">PIX na Entrega</option>
+                    </select>
+                </div>
+
+                <h3 style="margin-top: 15px; display: flex; justify-content: space-between;">
+                    <span>Total:</span> <span id="cart-total">R$ 0,00</span>
+                </h3>
+
+                <button class="checkout-btn" onclick="submitOrder()">Finalizar Pedido</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. TELA DE SUCESSO -->
+    <div id="success-screen" class="screen">
+        <div class="header">Pedido Confirmado!</div>
+        <div class="content" style="text-align: center; padding-top: 40px;">
+            <span style="font-size: 4rem;">✅</span>
+            <h2 style="color: #28a745;">Sucesso!</h2>
+            <p>Seu pedido foi enviado diretamente para o comerciante local da comunidade.</p>
+            <p style="font-size: 0.9rem; color: #6c757d;">O entregador utilizará seus pontos de referência para a entrega.</p>
+            <button class="welcome-btn" style="background-color: var(--primary-color); color: white;" onclick="resetApp()">Fazer Novo Pedido</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // Estado da aplicação (Simulando banco de dados local na memória)
+    let cart = [];
+
+    function navigateTo(screenId) {
+        // Esconde todas as telas
+        document.querySelectorAll('.screen').forEach(screen => {
+            screen.classList.remove('active');
+        });
+        // Mostra a tela selecionada
+        document.getElementById(screenId).classList.add('active');
+        
+        if(screenId === 'cart-screen') {
+            renderCart();
+        }
+    }
+
+    function addToCart(name, price) {
+        cart.push({ name, price });
+        document.getElementById('cart-badge').innerText = cart.length;
+        alert(`${name} adicionado ao carrinho!`);
+    }
+
+    function renderCart() {
+        const container = document.getElementById('cart-items-container');
+        const form = document.getElementById('order-form');
+        const totalSpan = document.getElementById('cart-total');
+        
+        if (cart.length === 0) {
+            container.innerHTML = '<p style="text-align: center; color: #6c757d;">Seu carrinho está vazio.</p>';
+            form.style.display = 'none';
+            return;
+        }
+
+        form.style.display = 'block';
+        container.innerHTML = '<h4>Itens selecionados:</h4>';
+        
+        let total = 0;
+        cart.forEach(item => {
+            total += item.price;
+            const itemElement = document.createElement('div');
+            itemElement.className = 'order-item';
+            itemElement.innerHTML = `<span>${item.name}</span> <span>R$ ${item.price.toFixed(2).replace('.',',')}</span>`;
+            container.appendChild(itemElement);
+        });
+
+        totalSpan.innerText = `R$ ${total.toFixed(2).replace('.', ',')}`;
+    }
+
+    function submitOrder() {
+        const name = document.getElementById('client-name').value;
+        const phone = document.getElementById('client-phone').value;
+        const ref = document.getElementById('client-ref').value;
+
+        // Validação simples dos campos obrigatórios mapeados nos requisitos
+        if (!name || !phone || !ref) {
+            alert('Por favor, preencha todos os campos obrigatórios para garantir a entrega!');
+            return;
+        }
+
+        navigateTo('success-screen');
+    }
+
+    function resetApp() {
+        cart = [];
+        document.getElementById('cart-badge').innerText = '0';
+        document.getElementById('client-name').value = '';
+        document.getElementById('client-phone').value = '';
+        document.getElementById('client-ref').value = '';
+        navigateTo('home-screen');
+    }
+</script>
+
+</body>
+</html>
